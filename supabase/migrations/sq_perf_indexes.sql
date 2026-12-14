@@ -15,8 +15,8 @@
 -- CONCURRENTLY is fine here — tables are small enough that the brief
 -- write lock isn't observable.
 
-create index if not exists game_players_user_id_idx
-  on public.game_players(user_id);
+-- game_players(user_id) is covered by game_players_user_idx (rook_hype_outbox.sql).
+-- The duplicate game_players_user_id_idx that lived here was dropped 2026-12-13.
 
 create index if not exists rg_players_user_id_idx
   on public.rg_players(user_id);
